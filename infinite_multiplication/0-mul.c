@@ -54,6 +54,39 @@ void print_error(void)
 }
 
 /**
+ * init_result - initializes the result array
+ * @result: array to initialize
+ * @size: size of the array
+ */
+void init_result(char *result, int size)
+{
+	int i;
+
+	for (i = 0; i < size; i++)
+		result[i] = '0';
+
+	result[size] = '\0';
+}
+
+/**
+ * print_result - prints the multiplication result
+ * @result: result string
+ * @size: size of the result
+ */
+void print_result(char *result, int size)
+{
+	int i = 0;
+
+	while (i < size - 1 && result[i] == '0')
+		i++;
+
+	while (result[i] != '\0')
+		_putchar(result[i++]);
+
+	_putchar('\n');
+}
+
+/**
  * multiply - multiplies two numbers stored as strings
  * @num1: first number
  * @num2: second number
@@ -70,10 +103,7 @@ void multiply(char *num1, char *num2)
 	if (result == NULL)
 		print_error();
 
-	for (i = 0; i < size; i++)
-		result[i] = '0';
-
-	result[size] = '\0';
+	init_result(result, size);
 
 	for (i = len1 - 1; i >= 0; i--)
 	{
@@ -83,7 +113,6 @@ void multiply(char *num1, char *num2)
 		{
 			product = (num1[i] - '0') * (num2[j] - '0');
 			product += result[i + j + 1] - '0' + carry;
-
 			result[i + j + 1] = (product % 10) + '0';
 			carry = product / 10;
 		}
@@ -91,15 +120,7 @@ void multiply(char *num1, char *num2)
 		result[i] = carry + '0';
 	}
 
-	i = 0;
-
-	while (i < size - 1 && result[i] == '0')
-		i++;
-
-	while (result[i] != '\0')
-		_putchar(result[i++]);
-
-	_putchar('\n');
+	print_result(result, size);
 	free(result);
 }
 
