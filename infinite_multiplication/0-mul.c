@@ -27,6 +27,9 @@ int is_digit(char *str)
 {
 	int i;
 
+	if (str[0] == '\0')
+		return (0);
+
 	for (i = 0; str[i] != '\0'; i++)
 	{
 		if (str[i] < '0' || str[i] > '9')
@@ -101,6 +104,20 @@ void multiply(char *num1, char *num2)
 }
 
 /**
+ * check_args - checks the number and validity of arguments
+ * @argc: number of arguments
+ * @argv: arguments
+ */
+void check_args(int argc, char **argv)
+{
+	if (argc != 3)
+		print_error();
+
+	if (!is_digit(argv[1]) || !is_digit(argv[2]))
+		print_error();
+}
+
+/**
  * main - multiplies two positive numbers
  * @argc: number of arguments
  * @argv: arguments
@@ -109,12 +126,7 @@ void multiply(char *num1, char *num2)
  */
 int main(int argc, char **argv)
 {
-	if (argc != 3)
-		print_error();
-
-	if (!is_digit(argv[1]) || !is_digit(argv[2]))
-		print_error();
-
+	check_args(argc, argv);
 	multiply(argv[1], argv[2]);
 
 	return (0);
